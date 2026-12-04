@@ -81,59 +81,114 @@ console.log(livro2.apresentarLivro());
 // • Exiba novamente os dados para verificar a alteração.
 
 class Funcionario {
-    constructor(nomeFuncionario, cargoFuncionario, salarioFuncionario, horasTrabalhadasFuncionario) {
-        this.nome = nomeFuncionario
-        this.cargo = cargoFuncionario
-        this.salario = salarioFuncionario
-        this.horasTralhada = horasTrabalhadasFuncionario
+    constructor(nome, cargo, salario, horasTrabalhadas) {
+        this.nomeFuncionario = nome
+        this.cargoFuncionario = cargo
+        this.salarioFuncionario = salario
+        this.horasTrabalhadasFuncionario = horasTrabalhadas
     }
 
     mostrarDados() {
-        return `O funcionário ${this.nome} ocupa o cargo de ${this.cargo}, recebe um salário de R$ ${this.salario} e trabalhou ${this.horasTrabalhadasFuncionario} horas.`
+        console.log(`Nome Funcionario: ${this.nomeFuncionario}, Cargo: ${this.cargoFuncionario}, Salário: ${this.salarioFuncionario}, Horas Trabalhadas: ${this.horasTrabalhadasFuncionario}`)
     }
 
-    aumentarSalario(porcertagem) {
-        let aumentoSalario = (this.salario * porcertagem) / 100 + this.salario
+    aumentarSalario(porcentagem) {
+        let aumento = (this.salarioFuncionario * porcentagem) / 100 + this.salarioFuncionario
 
-        console.log(`O salario atual é ${this.salario}, após a alteração de ${porcertagem} % alterado ficou ${aumentoSalario} reais`);
+        console.log(`Salário Atual: R$${this.salarioFuncionario} e reajuste de ${porcentagem}% do Salário, novo Salário: R$${aumento} `)
 
     }
 
-    alterarCargoFuncionario(cargo){
-        let cargoFuturo = this.cargo
-        cargoFuturo = cargo
-
-        console.log(O funcionario exercia o cargo ${this.cargo} e foi alterado para ${this.cargoFuturo});
-        
+    alterarCargo(cargo) {
+        if (cargo == "") {
+            console.log("Por favor informe o cargo do funcionario!");
         }
-        
+        this.cargoFuncionario = cargo
     }
-
 
 }
 
-let funcionario = new Funcionario("Maria Joaquina", "Advocacia", 2000, 40)
+
+let funcionario1 = new Funcionario("Maria Joaquina", "Advocacia", 2000, 40)
 let funcionario2 = new Funcionario("Cirilo", "Engenheiro", 2000, 40)
-let funcionario3 = new Funcionario ("Jaime", "Dentista", 2000, 40)
+let funcionario3 = new Funcionario("Jaime", "Dentista", 2000, 40)
 
 
-console.log(funcionario.mostrarDados());
-funcionario.aumentarSalario(10)
+console.log(funcionario1.mostrarDados());
+funcionario1.aumentarSalario(10)
 
 console.log(funcionario2.mostrarDados());
-funcionario.aumentarSalario(15)
+funcionario2.aumentarSalario(15)
 
-funcionario.alterarCargoFuncionario("Social Media")
-console.log(funcionario.alterarCargoFuncionario());
+funcionario3.alterarCargo("Social Media")
+console.log(funcionario3.alterarCargo());
+
+// Atividade 3 Sistema de gerenciamento de jogos 
+// Etapa 1 Criando a classe 
+// Crie uma classe chamada Jogo. 
+// O constructor deverá receber: 
+// • nome 
+// • genero 
+// • plataforma 
+// • horasJogadas 
+// • nota 
+// Utilize this para armazenar as informações. 
+// Etapa 2 Criando um método de apresentação 
+// Crie um método chamado mostrarJogo() que apresente todas as informações cadastradas. 
+// Etapa 3 Registrando horas jogadas 
+// Crie um método chamado registrarHoras() que receba uma quantidade de horas e adicione 
+// esse valor ao atributo horasJogadas. 
+// Etapa 4 Atualizando a avaliação 
+// Crie um método chamado avaliarJogo() que receba uma nota e atualize o atributo nota. 
+// A nota deverá ser um número entre 0 e 10. Caso seja informado um valor fora desse 
+// intervalo, o método deverá informar que a nota é inválida e não deverá alterar a avaliação 
+// anterior. 
+// Etapa 5 Criando objetos 
+// Crie três objetos utilizando a classe Jogo. 
+// Cadastre jogos diferentes, informando todos os atributos necessários.
+// Etapa 6 Utilizando os métodos 
+// • Exiba as informações dos três jogos. 
+// • Registre 5 horas jogadas no primeiro jogo. 
+// • Registre 12 horas jogadas no segundo jogo. 
+// • Atualize a nota do primeiro jogo para 9. 
+// • Tente atualizar a nota do segundo jogo para 11. 
+// • Exiba novamente as informações dos três jogos. 
+// • Acesse diretamente o atributo horasJogadas do terceiro jogo e altere seu valor. 
+// • Exiba novamente as informações do terceiro jogo.
+
+class Jogo {
+    constructor(nome, genero, plataforma, horasJogadas, nota) {
+        this.nome = nome
+        this.genero = genero
+        this.plataforma = plataforma
+        this.horas = horasJogadas
+        this.nota = nota
+    }
+
+    mostrarJogos() {
+        console.log(`O jogo ${this.nome} pertence ao gênero ${this.genero}, está disponível na plataforma ${this.plataforma}, possui ${this.horasJogadas} horas jogadas e recebeu a nota ${this.nota}.`);
+    }
+
+    registroDeHoras(horas) {
+        this.horasJogadas += horas
+        console.log(`ele tem ${this.horasJogadas} horas do jogo ${this.nome} `);
+
+    }
+
+    avaliarJogo(avaliação) {
+        this.nota += avaliação
+        console.log(`ele tem ${this.nota} nota ${this.}`);
 
 
+    }
 
+}
 
+let Jogo1 = new Jogo("GTA V", "Ação e aventura", "PC", 120, 9.5)
+let Jogo2 = new Jogo("The Sims 4", "Simulação", "PC", 85, 9)
+let Jogo3 = new Jogo("FIFA 25", "Esportes", "PlayStation 5", 60, 8.5)
 
+console.log(Jogo1.mostrarJogos());
 
-
-
-
-
-
+Jogo2.registroDeHoras();
 
